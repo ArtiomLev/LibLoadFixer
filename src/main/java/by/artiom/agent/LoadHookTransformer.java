@@ -55,12 +55,23 @@ public class LoadHookTransformer implements ClassFileTransformer {
                 method.instrument(new ExprEditor() {
                     @Override
                     public void edit(MethodCall methodCall) throws CannotCompileException {
-                        if (methodCall.getClassName().equals("java.lang.System") &&
-                                methodCall.getMethodName().equals("load")) {
+                        if (methodCall.getMethodName().equals("load")
+                            && (methodCall.getClassName().equals("java.lang.System")
+                                || methodCall.getClassName().equals("java.lang.Runtime"))) {
+
                             methodCall.replace(
-                                    "{ System.load("
-                                            + "by.artiom.agent.LibLoadFixer.hookLoad($1)"
-                                            + "); }"
+                                "{ String relocatedPath = $1;"
+                                + "  try {"
+                                + "    relocatedPath = (String) Class"
+                                + "      .forName(\"by.artiom.agent.LibLoadFixer\","
+                                + "               true, ClassLoader.getSystemClassLoader())"
+                                + "      .getMethod(\"hookLoad\","
+                                + "                 new Class[] { String.class })"
+                                + "      .invoke(null, new Object[] { $1 });"
+                                + "  } catch (Exception e) {"
+                                + "    System.err.println(\"" + LibLoadFixer.LOG_PREFIX + "Reflection error: \" + e);"
+                                + "  }"
+                                + "  System.load(relocatedPath); }"
                             );
 
                             modified[0] = true;
