@@ -23,7 +23,22 @@ public class LibLoadFixer {
 
         // Create relocator
         relocator = LibRelocator.create(agentArgs);
-        // Check relocator
         if (relocator == null) return;
+
+        // Registed transformer
+        instrumentation.addTransformer(new LoadHookTransformer());
+        System.out.println(LOG_PREFIX + "Transformer registered!");
+    }
+
+    // ===== LIB LOAD HOOK =====
+
+    /**
+     * Method for injection to bytecode of library load method
+     * @param libPath Loading library path
+     * @return Path to library in allowed directory
+     */
+    public static String hookLoad(String libPath) {
+        if (relocator == null) return libPath;
+        return relocator.relocate(libPath);
     }
 }
