@@ -13,18 +13,16 @@ copies `.so` files to a temp dir under the app's data path (where Android's
 linker namespace allows `dlopen`), then delegates to the original method with
 the relocated path. Temp files cleaned up on JVM shutdown.
 
+---
+
 ## Usage
 
-Amethyst launcher (release):
+Just add javaagent argument:
 ```
 -javaagent:/path/to/LibLoadFixer.jar
 ```
 
-Other apps:
-```
--javaagent:/path/to/LibLoadFixer.jar=/data/data/<package>
-```
-Where `<package>` is the app package name.
+---
 
 ## Build
 
