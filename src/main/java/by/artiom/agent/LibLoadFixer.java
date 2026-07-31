@@ -25,7 +25,7 @@ public class LibLoadFixer {
         relocator = LibRelocator.create();
         if (relocator == null) return;
 
-        // Registed transformer
+        // Registered transformer
         instrumentation.addTransformer(new LoadHookTransformer());
         System.out.println(LOG_PREFIX + "Transformer registered!");
     }

@@ -72,7 +72,7 @@ public class LibRelocator {
     // ===== PUBLIC =====
 
     /**
-     * Relocate library to alowed directory
+     * Relocate library to allowed directory
      *
      * @param libPath Lib .so filepath
      * @return Path of library file in allowed directory
@@ -86,10 +86,10 @@ public class LibRelocator {
         // Check is already in libs dir
         if (source.startsWith(tempDir)) return libPath;
 
-        // Check file exists ans redable
+        // Check file exists and readable
         if (!Files.isRegularFile(source) || !Files.isReadable(source)) return libPath;
 
-        // Get original lib ansolute path
+        // Get original lib absolute path
         String absoluteLibPath = source.toAbsolutePath().toString();
 
         // Check if lib already relocated
@@ -157,7 +157,7 @@ public class LibRelocator {
      * Delete temp folder with all files
      */
     private void cleanup() {
-        // Check for dir ecxists
+        // Check for dir exists
         if (tempDir == null || !Files.exists(tempDir)) return;
 
         try {
