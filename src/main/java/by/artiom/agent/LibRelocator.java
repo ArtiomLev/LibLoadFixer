@@ -11,8 +11,8 @@ import java.util.concurrent.ConcurrentHashMap;
 public class LibRelocator {
     // ===== CONSTANTS =====
 
-    /** Amethyst launcher data directory as default */
-    private static final String DEFAULT_PARENT_DIR = "/data/data/org.angelauramc.amethyst/";
+    /** Directory for copying libs */
+    private static final String PARENT_DIR = System.getProperty("java.io.tmpdir");
     /** Temp lib dir prefix */
     private static final String TEMP_LIB_DIR_PREFIX = "libloadfixer_libs_";
 
@@ -30,24 +30,22 @@ public class LibRelocator {
     /**
      * Create `LibRelocator` object for got path or default path
      *
-     * @param parentDirPath Path to parent directory
      * @return Initialised relocator object
      */
-    public static LibRelocator create(String parentDirPath) {
-        // Check parent dir path not null
-        String parentDir;
-        if (parentDirPath == null || parentDirPath.isEmpty()) {
-            parentDir = DEFAULT_PARENT_DIR;
-        } else {
-            parentDir = parentDirPath;
+    public static LibRelocator create() {
+        // Check parent dir is set
+        if (PARENT_DIR == null) {
+            System.err.println(LibLoadFixer.LOG_PREFIX +
+                    "Cannot get temp dir: `java.io.tmpdir` is null");
+            return null;
         }
 
         // Create lib relocator
         try {
-            return new LibRelocator(parentDir);
+            return new LibRelocator(PARENT_DIR);
         } catch (IOException e) {
             System.err.println(LibLoadFixer.LOG_PREFIX +
-                    "Cannot create relocator to '" + parentDir + "': " + e.getMessage());
+                    "Cannot create relocator to '" + PARENT_DIR + "': " + e.getMessage());
             return null;
         }
     }

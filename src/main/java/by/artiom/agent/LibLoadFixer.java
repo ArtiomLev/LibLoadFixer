@@ -16,13 +16,13 @@ public class LibLoadFixer {
 
     // ===== PREMAIN =====
 
-    public static void premain(String agentArgs, Instrumentation instrumentation) {
+    public static void premain(Instrumentation instrumentation) {
         System.out.println(PACKAGE_NAME + " is connected!");
 
         System.out.println(LOG_PREFIX + "Initializing lib relocator...");
 
         // Create relocator
-        relocator = LibRelocator.create(agentArgs);
+        relocator = LibRelocator.create();
         if (relocator == null) return;
 
         // Registed transformer
